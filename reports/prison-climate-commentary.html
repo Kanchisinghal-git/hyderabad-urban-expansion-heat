@@ -1,1 +1,525 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Beyond the Prison Walls | Policy Commentary</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ink: #20352e;
+      --muted: #69766f;
+      --green: #315b49;
+      --cream: #f5f3ed;
+      --paper: #fffefa;
+      --line: #dedfd6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* PORTFOLIO NAVIGATION */
+
+    .portfolio-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 6%;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid #e3e9e4;
+      box-shadow: 0 3px 12px rgba(30, 55, 40, 0.05);
+    }
+
+    .portfolio-brand {
+      color: #24483b;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .portfolio-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .portfolio-links a {
+      padding: 9px 13px;
+      border-radius: 6px;
+      color: #40584b;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .portfolio-links a:hover,
+    .portfolio-links a.active {
+      background: var(--green);
+      color: white;
+    }
+
+    /* ARTICLE HEADER */
+
+    .hero {
+      max-width: 1000px;
+      margin: 75px auto 45px;
+      padding: 0 25px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.13;
+      font-weight: 600;
+      margin: 18px 0;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .metadata {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 27px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ARTICLE BODY */
+
+    .article-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 25px 75px;
+    }
+
+    .article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 55px 70px;
+      box-shadow: 0 12px 40px rgba(31, 48, 39, 0.05);
+    }
+
+    .article p {
+      color: #45574e;
+      font-size: 15px;
+      line-height: 1.95;
+      margin: 0 0 23px;
+      text-align: left;
+    }
+
+    .article .opening {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      line-height: 1.8;
+      color: #315b49;
+      border-left: 3px solid #789b87;
+      padding-left: 22px;
+      margin: 25px 0 30px;
+    }
+
+    .article h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 600;
+      color: var(--green);
+      margin: 43px 0 18px;
+      line-height: 1.35;
+    }
+
+    .article h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--green);
+      margin: 34px 0 14px;
+    }
+
+    .article strong {
+      color: #315b49;
+    }
+
+    .article a {
+      color: var(--green);
+      overflow-wrap: anywhere;
+    }
+
+    .article .closing {
+      border-top: 1px solid var(--line);
+      padding-top: 27px;
+      margin-top: 35px;
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    /* REFERENCES */
+
+
+<section class="references">
+
+  <div class="eyebrow">SOURCES & FURTHER READING</div>
+  <h2>References</h2>
+
+  <ol>
+
+    <li>
+      Le Monde (2023). <em>Prisons in France grapple with sweltering heat.</em>
+      Reporting on prisoners using wet towels to cool the air during extreme heat.
+      <br>
+      <a href="https://www.lemonde.fr/en/france/article/2023/08/26/prisons-in-france-grapple-with-sweltering-heat_6109174_7.html" target="_blank" rel="noopener">Read the article</a>
+      <br><br>
+      The Wire (2024). <em>'A Solitary Fan': For Kashmiri Prisoners in Overcrowded Tihar, Delhi's Summer Was Brutal Torture.</em>
+      <br>
+      <a href="https://m.thewire.in/article/rights/tihar-jail-kashmir-political-prisoner-heatwave-summer-brutal-torture" target="_blank" rel="noopener">Read the article</a>
+    </li>
+
+    <li>
+      Vecellio, D. J. et al. (2022). Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project). <em>Journal of Applied Physiology</em>, 132(2), 340–345.
+      <br>
+      <a href="https://doi.org/10.1152/japplphysiol.00738.2021" target="_blank" rel="noopener">Read the research paper</a>
+      <br><br>
+      vanos, J. K. et al. (2023). A physiological approach for assessing human survivability and liveability to heat in a changing climate. <em>Nature Communications</em>, 14, 7653.
+      <br>
+      <a href="https://doi.org/10.1038/s41467-023-43121-5" target="_blank" rel="noopener">Read the research paper</a>
+    </li>
+
+    <li>
+      United Nations Human Rights Council (2020). <em>Climate change and poverty: Report of the Special Rapporteur on extreme poverty and human rights</em>, A/HRC/44/40.
+      <br>
+      <a href="https://documents.un.org/doc/undoc/gen/g20/097/38/pdf/g2009738.pdf" target="_blank" rel="noopener">Read the UN report</a>
+    </li>
+
+    <li>
+      Supreme Court of India (2024). <em>M.K. Ranjitsinh &amp; Ors. v. Union of India &amp; Ors.</em>, 2024 INSC 280, decided on 21 March 2024.
+      <br>
+      <a href="https://www.sci.gov.in/landmark-judgment-summaries/" target="_blank" rel="noopener">Supreme Court landmark judgment summaries</a>
+    </li>
+
+    <li>
+      United Nations General Assembly (2015). <em>United Nations Standard Minimum Rules for the Treatment of Prisoners (the Nelson Mandela Rules)</em>, Resolution A/RES/70/175. Particularly Rules 12, 13 and 42.
+      <br>
+      <a href="https://digitallibrary.un.org/record/816764" target="_blank" rel="noopener">Read the UN resolution</a>
+    </li>
+
+  </ol>
+
+</section>
+
+
+    /* FOOTER */
+
+    .footer {
+      border-top: 1px solid var(--line);
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .portfolio-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px 5%;
+      }
+
+      .portfolio-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        margin-top: 45px;
+      }
+
+      .article {
+        padding: 30px 23px;
+      }
+
+      .article p {
+        font-size: 14px;
+      }
+
+      .article h2 {
+        font-size: 24px;
+      }
+
+      .article .opening {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PORTFOLIO NAVIGATION -->
+
+  <nav class="portfolio-nav">
+
+    <a class="portfolio-brand" href="../index.html">
+      RESEARCH PORTFOLIO
+    </a>
+
+    <div class="portfolio-links">
+
+      <a href="../index.html">
+        Hyderabad Project
+      </a>
+
+      <a href="./wwf-report.html">
+        WWF-India Internship Report
+      </a>
+
+      <a href="./prison-climate-commentary.html" class="active">
+        Policy Commentary
+      </a>
+
+    </div>
+  </nav>
+
+
+  <!-- ARTICLE TITLE -->
+
+  <header class="hero">
+
+    <div class="eyebrow">
+      POLICY COMMENTARY · CLIMATE JUSTICE · HUMAN RIGHTS
+    </div>
+
+    <h1>
+      Beyond the Prison Walls: Climate Change, Human Rights and the Crisis of Custodial Responsibility
+    </h1>
+
+    <p class="subtitle">
+      How climate change aggravates existing human rights violations amongst prisoners
+    </p>
+
+    <div class="metadata">
+      <span>Policy Commentary</span>
+      <span>Climate Change & Human Rights</span>
+      <span>Written by Kanchi Singhal</span>
+    </div>
+
+  </header>
+
+
+  <!-- FULL COMMENTARY -->
+
+  <main class="article-container">
+
+    <article class="article">
+
+      <p class="opening">
+        "Pass me the socks."
+      </p>
+
+      <p class="opening">
+        "Socks, for what? It is already a scorching hot cell."
+      </p>
+
+      <p class="opening">
+        "I know, but this boiling water isn't quenching my thirst. I will dampen the socks and wrap them around the bottle. It keeps the water cool for a bit longer."
+      </p>
+
+      <p class="opening">
+        "Well, the fan isn't working properly anyway. I am going to dampen my shirt and sleep in it. It is the only way to feel a little soothing in this heat."
+      </p>
+
+      <p>
+        These are not merely complaints about uncomfortable weather. They reflect the survival tactics reported by prisoners experiencing extreme heat. While we have laws intended to protect their basic human rights, these protections are put to the test when confronted with the climate crisis. Whether it is a prisoner in Tihar Jail, Delhi, struggling to cope with extreme heat, or inmates in Fresnes Prison, France, placing wet towels in front of windows to cool the air during a heatwave, the prisoner's body becomes the first indicator of climate failure, with similar survival responses transcending borders. For them, climate change is not just an environmental issue but a catalyst that aggravates existing human rights violations.
+      </p>
+
+      <p>
+        This often-overlooked yet grave reality, prevailing both in India and abroad, calls for government intervention that addresses the intersection of environmental policy and human rights, which are often treated as two distinct agendas. These issues must be looked at together to address the crises faced by vulnerable sections of society, including prisoners. The urgency of this combined approach became clear to me not merely through academic literature but also through conversations and accounts from those experiencing environmental crises firsthand.
+      </p>
+
+      <p>
+        Formal education introduced me to the mechanics of climate change. Yet, some of the most profound lessons I have gathered have come from outside the classroom, through interviews with those facing environmental crises firsthand. My advocacy regarding the intersection of climate change and human rights violations in prisons stems from recognising how climate change acts as an invisible factor exacerbating existing human rights violations. To understand how a prison cell transforms into a site of climate vulnerability, we must look at specific mechanisms, including the "Threat Multiplier" effect, "Wet-Bulb" limits, and "Climate Apartheid."
+      </p>
+
+
+      <h2>1. The "Threat Multiplier" Effect</h2>
+
+      <p>
+        Climate change is not just about 'warming'; it is widely recognised as a "Threat Multiplier." It takes existing vulnerabilities such as dilapidated prison infrastructure, overcrowding, and poor sanitation and exacerbates the risks associated with them. A prison cell designed decades ago, in accordance with the climatic conditions and needs of that time, may now become increasingly inadequate as temperatures rise and heatwaves intensify. The problem is not purely prison architecture, but the inability of existing infrastructure to adapt to changing climatic conditions.
+      </p>
+
+
+      <h2>2. The Science of "Wet-Bulb" Temperature</h2>
+
+      <p>
+        Heat stress on the human body is influenced by both temperature and humidity. This is where "Wet-Bulb Temperature" (WBT) becomes important. It helps assess the effectiveness of evaporative cooling, particularly through sweating. A wet-bulb temperature of 35°C is often discussed as a theoretical upper limit beyond which the human body can no longer effectively regulate its temperature through sweating. However, scientific studies indicate that the actual physiological limits can be considerably lower, depending on humidity, age, health conditions and exposure duration. [2] This becomes particularly concerning in prisons, where overcrowding, inadequate ventilation and restricted access to cooling can increase exposure to dangerous heat stress. Prolonged exposure to such conditions can become life-threatening, turning a prison sentence into an additional threat to human survival.
+      </p>
+
+
+      <h2>3. Climate Apartheid</h2>
+
+      <p>
+        The United Nations has highlighted how climate change disproportionately affects different sections of society. In a report, the UN Special Rapporteur on extreme poverty and human rights warned of a potential "climate apartheid" scenario, in which the wealthy can afford to protect themselves from extreme heat and other climate impacts. At the same time, poorer and marginalised communities are left to bear the consequences. [3] Prisoners are particularly vulnerable in this context because their ability to access cooling, adequate drinking water, medical attention, and safer living conditions is largely dependent on the facilities and resources provided by prison authorities. Their restricted freedom makes it difficult, if not impossible, to independently adapt to changing climatic conditions.
+      </p>
+
+      <p>
+        These survival tactics call for policy solutions that shift the focus from mere survival to dignified living, irrespective of a prisoner's conviction status. Climate-resilient infrastructure is a basic requirement. Furthermore, the state must intervene, as it is accountable for upholding the rights and dignity of all individuals, including those in its custody, under its "Duty of Care". We can look at a combination of architectural and policy recommendations.
+      </p>
+
+
+      <h2>From Survival to Dignified Living: Policy Directions</h2>
+
+      <p>
+        Traditionally, our parameters for measuring national development were limited to "hard" infrastructure, such as the efficiency of our highways, the height of our skyscrapers, and, more recently, inclusivity for people with disabilities in public spaces. However, this definition of progress still seems incomplete when it stops at the prison gates. To reach our true potential as a society, we must give equal acknowledgment to carceral infrastructure as an important component of human rights. This transformation demands a journey towards human-centric design, calling for a transition from overcrowded wards to less congested accommodation that prioritizes natural light and spaces that enhance passive thermal resilience. This would require appropriate window placement for better cross-ventilation and the integration of sustainable cooling materials.
+      </p>
+
+      <p>
+        The idea of a "Green Prison" model offers an opportunity to integrate ecological sustainability and prison reform. Such an approach can go beyond using prison premises merely for confinement to include greener technologies, such as solar energy for electricity generation. This transition is not merely an environmental mitigation choice but also a potential policy solution for energy security. Renewable energy, supported by adequate storage and backup systems, can reduce a prison's dependence on conventional electricity sources and mitigate the risks associated with grid failures and summer power cuts that leave inmates more vulnerable. Ultimately, adopting greener technologies can contribute to reliable electricity for essential services and a rehabilitative pathway that aligns personal growth with the urgent needs of our changing planet. Furthermore, this structural shift can also include the introduction of "Green Competency" vocational programmes. Under these programmes, prisoners can engage in agriculture, regenerative farming and sustainable gardening, developing skills that may support their rehabilitation and future livelihoods.
+      </p>
+
+      <p>
+        To solidify these reforms into a lasting governance structure, states can also consider implementing a <strong>Carceral Climate Action Plan (CCAP)</strong>, similar in approach to a State Climate Action Plan. This cross-sectoral policy framework would bridge climate adaptation strategies with the specific challenges faced by prisons. Rather than considering prisons as isolated institutions and places of punishment, the CCAP would recognize them as high-risk public facilities that require specialized adaptation measures, ranging from integrating climate-risk assessments into prison planning to adopting nature-based cooling solutions. Such a plan could also establish heatwave response protocols, regular assessments of prison infrastructure, and clear institutional responsibilities to ensure inmate safety. With the adoption of such a framework, governments could move towards a proactive model of governance rather than relying solely on reactive, emergency-based responses.
+      </p>
+
+      <p>
+        The Hon'ble Supreme Court of India has recognised the "right to be free from the adverse effects of climate change" in <em>M.K. Ranjitsinh v. Union of India</em> (2024), locating this right within the constitutional protections under Articles 14 and 21. [4] This recognition provides an important constitutional foundation for examining the state's responsibility towards vulnerable populations, including prisoners who are particularly exposed to climate-related risks because of their restricted freedom.
+      </p>
+
+      <p class="closing">
+        An inmate is already being deprived of liberty as a consequence of the criminal justice system. Climate change should not become an additional factor that aggravates this deprivation by exposing them to unsafe and undignified living conditions. Thus, we must all move collectively towards a climate-safe future and speak up for people who cannot always do so for themselves.
+      </p>
+
+
+      <!-- REFERENCES -->
+
+      <section class="references">
+
+        <div class="eyebrow">SOURCES & FURTHER READING</div>
+
+        <h2>References</h2>
+
+        <ol>
+
+          <li>
+            Le Monde (2023). <em>Prisons in France grapple with sweltering heat.</em>
+            Reporting on prisoners using wet towels to cool the air during extreme heat.
+            <br>
+            <a href="https://www.lemonde.fr/en/france/article/2023/08/26/prisons-in-france-grapple-with-sweltering-heat_6109174_7.html" target="_blank" rel="noopener">
+              Read the article
+            </a>
+          </li>
+
+          <li>
+            The Wire (2024). <em>'A Solitary Fan': For Kashmiri Prisoners in Overcrowded Tihar, Delhi's Summer Was Brutal Torture.</em>
+            <br>
+            <a href="https://m.thewire.in/article/rights/tihar-jail-kashmir-political-prisoner-heatwave-summer-brutal-torture" target="_blank" rel="noopener">
+              Read the article
+            </a>
+          </li>
+
+          <li>
+            Vecellio, D. J. et al. (2022). Evaluating the 35°C wet-bulb temperature adaptability threshold for young, healthy subjects (PSU HEAT Project). <em>Journal of Applied Physiology</em>, 132(2), 340–345.
+            <br>
+            <a href="https://doi.org/10.1152/japplphysiol.00738.2021" target="_blank" rel="noopener">
+              Read the research paper
+            </a>
+          </li>
+
+          <li>
+            vanos, J. K. et al. (2023). A physiological approach for assessing human survivability and liveability to heat in a changing climate. <em>Nature Communications</em>, 14, 7653.
+            <br>
+            <a href="https://doi.org/10.1038/s41467-023-43121-5" target="_blank" rel="noopener">
+              Read the research paper
+            </a>
+          </li>
+
+          <li>
+            United Nations Human Rights Council (2020). <em>Climate change and poverty: Report of the Special Rapporteur on extreme poverty and human rights</em>, A/HRC/44/40.
+            <br>
+            <a href="https://documents.un.org/doc/undoc/gen/g20/097/38/pdf/g2009738.pdf" target="_blank" rel="noopener">
+              Read the UN report
+            </a>
+          </li>
+
+          <li>
+            Supreme Court of India (2024). <em>M.K. Ranjitsinh &amp; Ors. v. Union of India &amp; Ors.</em>, 2024 INSC 280, decided on 21 March 2024.
+            <br>
+            <a href="https://www.sci.gov.in/landmark-judgment-summaries/" target="_blank" rel="noopener">
+              Supreme Court landmark judgment summaries
+            </a>
+          </li>
+
+          <li>
+            United Nations General Assembly (2015). <em>United Nations Standard Minimum Rules for the Treatment of Prisoners (the Nelson Mandela Rules)</em>, Resolution A/RES/70/175. Particularly Rules 12, 13 and 42.
+            <br>
+            <a href="https://digitallibrary.un.org/record/816764" target="_blank" rel="noopener">
+              Read the UN resolution
+            </a>
+          </li>
+
+        </ol>
+
+      </section>
+
+      <div class="article-end">
+        END OF COMMENTARY
+      </div>
+
+    </article>
+
+  </main>
+
+
+  <footer class="footer">
+    Research Portfolio · Policy Commentary by Kanchi Singhal
+  </footer>
+
+</body>
+</html>
+
