@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -238,6 +239,7 @@
     }
 
     /* SHARED PORTFOLIO NAVIGATION */
+
     .portfolio-nav {
       position: sticky;
       top: 0;
@@ -298,58 +300,63 @@
     }
 
     .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(300px, 0.9fr);
-  gap: 20px;
-  align-items: start;
-}
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(300px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
 
-/* About analysis spans the entire page width */
-.analysis-intro {
-  grid-column: 1 / -1;
-  width: 100%;
-  margin-bottom: 0;
-}
+    /* About analysis spans the entire page width */
 
-/* Map occupies the left column */
-.map-column {
-  grid-column: 1;
-  min-width: 0;
-}
+    .analysis-intro {
+      grid-column: 1 / -1;
+      width: 100%;
+      margin-bottom: 0;
+    }
 
-/* Sidebar occupies the right column */
-.side-panel {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-  position: sticky;
-  top: 16px;
-}
+    /* Map occupies the left column */
 
-/* Responsive layout */
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
+    .map-column {
+      grid-column: 1;
+      min-width: 0;
+    }
 
-  .analysis-intro,
-  .map-column,
-  .side-panel {
-    grid-column: 1;
-  }
+    /* Sidebar occupies the right column */
 
-  .side-panel {
-    position: static;
-  }
-}
+    .side-panel {
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      position: sticky;
+      top: 16px;
+    }
+
+    /* Responsive layout */
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .analysis-intro,
+      .map-column,
+      .side-panel {
+        grid-column: 1;
+      }
+
+      .side-panel {
+        position: static;
+      }
+    }
   </style>
 </head>
 
 <body>
 
   <!-- SHARED PORTFOLIO NAVIGATION -->
+
   <nav class="portfolio-nav">
     <a class="portfolio-brand" href="./index.html">
       RESEARCH PORTFOLIO
@@ -361,7 +368,11 @@
       </a>
 
       <a href="./reports/wwf-report.html">
-       WWF-India Internship Report
+        WWF-India Internship Report
+      </a>
+
+      <a href="./reports/prison-climate-commentary.html">
+        Policy Commentary
       </a>
     </div>
   </nav>
@@ -659,7 +670,9 @@
     </div>
 
   </section>
-    <!-- ONLY RETAINED CHART: SOURCES OF NEW BUILT-UP AREA -->
+
+
+  <!-- ONLY RETAINED CHART: SOURCES OF NEW BUILT-UP AREA -->
 
   <section class="transition-section">
 
@@ -909,104 +922,105 @@
     </div>
 
   </section>
-    <!-- INTERACTIVE MAP -->
+
 
   <!-- INTERACTIVE MAP -->
 
-<main class="layout">
+  <main class="layout">
 
-  <!-- ABOUT THE ANALYSIS: FULL WIDTH -->
+    <!-- ABOUT THE ANALYSIS: FULL WIDTH -->
 
-  <div class="analysis-intro">
-    <h2>About the analysis</h2>
-    <p>
-      Annual Dynamic World classifications for January–April were
-      compared within a consistent GHMC study boundary.
-      Land surface temperature (LST) is a satellite-derived
-      surface measure, not air temperature.
-    </p>
-  </div>
+    <div class="analysis-intro">
+      <h2>About the analysis</h2>
+      <p>
+        Annual Dynamic World classifications for January–April were
+        compared within a consistent GHMC study boundary.
+        Land surface temperature (LST) is a satellite-derived
+        surface measure, not air temperature.
+      </p>
+    </div>
 
 
-  <!-- LEFT: MAP -->
+    <!-- LEFT: MAP -->
 
-  <div class="map-column">
+    <div class="map-column">
 
-    <section class="map-panel" aria-label="Interactive map">
+      <section class="map-panel" aria-label="Interactive map">
 
-      <div class="map-toolbar">
+        <div class="map-toolbar">
 
-        <label for="layer-select">Map layer</label>
+          <label for="layer-select">Map layer</label>
 
-        <select id="layer-select">
-          <option value="built">New built-up area (%)</option>
-          <option value="trees">Tree-classified loss (%)</option>
-          <option value="lst">Land surface temperature change (°C)</option>
-        </select>
+          <select id="layer-select">
+            <option value="built">New built-up area (%)</option>
+            <option value="trees">Tree-classified loss (%)</option>
+            <option value="lst">Land surface temperature change (°C)</option>
+          </select>
+
+        </div>
+
+        <div class="map-stage">
+
+          <div id="map"></div>
+
+          <div class="map-guide-overlay" style="padding-left:10px">
+            <h3>How to read this map</h3>
+            <p id="layer-description">
+              The share of each grid cell classified as new built-up area
+              between 2018 and 2025.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="map-footer">
+          Click a grid cell to inspect its values.
+          Missing LST observations are shown as unavailable, not zero.
+        </div>
+
+      </section>
+
+    </div>
+
+
+    <!-- RIGHT: LEGEND AND MAP INSIGHTS -->
+
+    <aside class="side-panel">
+
+      <div class="legend-panel">
+
+        <div class="panel-kicker">MAP LEGEND</div>
+        <h2 id="legend-title">New built-up area (%)</h2>
+        <div id="legend" class="legend"></div>
 
       </div>
 
-      <div class="map-stage">
+      <div class="insight-panel">
 
-        <div id="map"></div>
+        <div class="panel-kicker">MAP INSIGHTS</div>
 
-        <div class="map-guide-overlay" style="padding-left:10px">
-          <h3>How to read this map</h3>
-          <p id="layer-description">
-            The share of each grid cell classified as new built-up area
-            between 2018 and 2025.
+        <div class="interpretation-content">
+          <h3>Interpretation</h3>
+          <p>
+            Dynamic World's "trees" class is not the same as legally
+            or ecologically defined forest cover.
+            Spatial associations do not establish causation.
+          </p>
+        </div>
+
+        <div class="cell-card" id="cell-card">
+          <h3>Selected grid cell</h3>
+          <p class="muted">
+            Select a grid cell on the map to see its measurements.
           </p>
         </div>
 
       </div>
 
-      <div class="map-footer">
-        Click a grid cell to inspect its values.
-        Missing LST observations are shown as unavailable, not zero.
-      </div>
+    </aside>
 
-    </section>
+  </main>
 
-  </div>
-
-
-  <!-- RIGHT: LEGEND AND MAP INSIGHTS -->
-
-  <aside class="side-panel">
-
-    <div class="legend-panel">
-
-      <div class="panel-kicker">MAP LEGEND</div>
-      <h2 id="legend-title">New built-up area (%)</h2>
-      <div id="legend" class="legend"></div>
-
-    </div>
-
-    <div class="insight-panel">
-
-      <div class="panel-kicker">MAP INSIGHTS</div>
-
-      <div class="interpretation-content">
-        <h3>Interpretation</h3>
-        <p>
-          Dynamic World's "trees" class is not the same as legally
-          or ecologically defined forest cover.
-          Spatial associations do not establish causation.
-        </p>
-      </div>
-
-      <div class="cell-card" id="cell-card">
-        <h3>Selected grid cell</h3>
-        <p class="muted">
-          Select a grid cell on the map to see its measurements.
-        </p>
-      </div>
-
-    </div>
-
-  </aside>
-
-</main>
 
   <!-- FOOTER -->
 
